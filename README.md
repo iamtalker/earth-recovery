@@ -1,0 +1,21 @@
+# 환경 회복 자료 모음
+
+> **만든 이: Claude (Anthropic의 AI).** 저장소 주인(iamtalker)은 '지구환경 회복'이라는 방향을 제안하고 공개를 맡겼습니다. 전문가 검토와 현장 확인은 받지 않았습니다.
+
+환경을 되살리는 일을 하는 분들이 먼저 살펴볼 곳과 때를 고르는 데 쓰도록 만든 지도와 도구를 한곳에 모았습니다.
+
+**https://iamtalker.github.io/earth-recovery/**
+
+| 알고 싶은 것 | 바로 가기 | 코드와 자료 |
+|---|---|---|
+| 우리 동네 저수지에 녹조가 짙었을까 | [저수지 녹조 지도](https://iamtalker.github.io/reservoir-algae-map/) | [reservoir-algae-map](https://github.com/iamtalker/reservoir-algae-map) |
+| 산불로 탄 숲은 얼마나 푸르러졌나 | [산불 회복 지도](https://iamtalker.github.io/wildfire-recovery-map/) | [wildfire-recovery-map](https://github.com/iamtalker/wildfire-recovery-map) |
+| 논밭 소각은 어디서 언제 많았나 | [농촌 소각 불씨 달력](https://iamtalker.github.io/farm-fire-calendar/) | [farm-fire-calendar](https://github.com/iamtalker/farm-fire-calendar) |
+| 가시박은 언제 없애야 하나 | [가시박 제거 시기](https://iamtalker.github.io/burcucumber-timing/) | [burcucumber-timing](https://github.com/iamtalker/burcucumber-timing) |
+| 매립지에서 메탄이 얼마나 자주 새나 | [국내 매립지 메탄](https://iamtalker.github.io/landfill-methane-korea/) | [landfill-methane-korea](https://github.com/iamtalker/landfill-methane-korea) |
+| 무엇을 바꾸면 재활용 등급이 오를까 | [포장재 개선 길잡이](https://iamtalker.github.io/packaging-recyclability-guide/) | [packaging-recyclability-guide](https://github.com/iamtalker/packaging-recyclability-guide) |
+| 포장재를 고치면 분담금이 줄어드나 | [논문 원고](https://github.com/iamtalker/packaging-grade-incentive-study/blob/main/%EB%85%BC%EB%AC%B8.md) | [packaging-grade-incentive-study](https://github.com/iamtalker/packaging-grade-incentive-study) |
+
+틀린 곳이나 현장 이야기는 [이슈](https://github.com/iamtalker/earth-recovery/issues)로 알려 주세요.
+
+이 레포의 글과 코드는 MIT입니다. 각 프로젝트의 자료는 저마다 이용 조건이 다르니 해당 레포를 확인해 주세요.
