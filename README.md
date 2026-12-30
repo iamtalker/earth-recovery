@@ -15,6 +15,7 @@
 | 물고기 길은 왜 막히나 | [물고기 길 살펴보기](https://iamtalker.github.io/fishway-check/) | [fishway-check](https://github.com/iamtalker/fishway-check) |
 | 매립지에서 메탄이 얼마나 자주 새나 | [국내 매립지 메탄](https://iamtalker.github.io/landfill-methane-korea/) | [landfill-methane-korea](https://github.com/iamtalker/landfill-methane-korea) |
 | 하수처리장의 인은 2029년 새 기준에 맞나 | [2029년, 우리 하수처리장의 인은 기준에 맞을까](https://iamtalker.github.io/sewage-phosphorus-2029/) | [sewage-phosphorus-2029](https://github.com/iamtalker/sewage-phosphorus-2029) |
+| 스마트 하수처리장은 전기를 줄였나, 우리 처리장은 비슷한 곳보다 많이 쓰나 | [시범사업 17곳](https://iamtalker.github.io/sewage-phosphorus-2029/smart.html), [처리장 견주기](https://iamtalker.github.io/sewage-phosphorus-2029/power.html) | [sewage-phosphorus-2029](https://github.com/iamtalker/sewage-phosphorus-2029) |
 | 계곡물을 쓰는 마을 수도에 소독약이 남아 있나 | [계곡물 마을 수도에 소독약이 남아 있을까](https://iamtalker.github.io/valley-water-chlorine/) | [valley-water-chlorine](https://github.com/iamtalker/valley-water-chlorine) |
 | 비소가 넘었던 마을 지하수는 또 넘나 | [마을 지하수의 비소](https://iamtalker.github.io/village-well-arsenic/) | [village-well-arsenic](https://github.com/iamtalker/village-well-arsenic) |
 | 공장 땅이 공원이 되면 토양 기준을 얼마나 넘나 | [공장 땅이 공원이 된다면](https://iamtalker.github.io/soil-standard-gap/) | [soil-standard-gap](https://github.com/iamtalker/soil-standard-gap) |
