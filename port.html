@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배 연료를 바꾼 달, 항구의 공기가 달라졌다</title>
+<meta name="description" content="2020년 1월 배 연료의 황을 낮추게 한 뒤, 부산과 인천에서 항구 쪽 바람에 실려 오던 이산화황이 89% 줄었습니다. 시간별 측정값을 바람 방향으로 나누어 세었습니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iamtalker.github.io/earth-recovery/port.html">
+<meta property="og:title" content="배 연료를 바꾼 달, 항구의 공기가 달라졌다">
+<meta property="og:description" content="항구 쪽 바람에 실려 오던 이산화황이 2020년 1월부터 89% 줄었습니다.">
+<link rel="canonical" href="https://iamtalker.github.io/earth-recovery/port.html">
+<style>
+:root { color-scheme: light; --bg: #fff; --ink: #191919; --soft: #5f5f5f; --line: #dedede; --link: #1557a0; --a: #1f6fc4; --b: #b9bec4; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg: #191919; --ink: #efefef; --soft: #a6a6a6; --line: #3c3c3c; --link: #84b9f3; --a: #4b97e6; --b: #6b7178; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.7 system-ui, "Malgun Gothic", sans-serif; color: var(--ink); background: var(--bg); word-break: keep-all; }
+main { max-width: 700px; margin: 0 auto; padding: 28px 20px 50px; }
+h1 { font-size: 1.75rem; margin: 0 0 4px; line-height: 1.3; }
+h2 { font-size: 1.22rem; margin: 46px 0 6px; line-height: 1.4; }
+p { margin: 10px 0; }
+a { color: var(--link); }
+.soft { color: var(--soft); font-size: .93rem; }
+.bars { margin: 16px 0; display: grid; grid-template-columns: max-content 1fr; gap: 8px 12px; align-items: center; font-size: .95rem; }
+.bar { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.bar i { display: block; height: 22px; border-radius: 0 4px 4px 0; background: var(--a); }
+.bar.o i { background: var(--b); }
+fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px 6px; margin: 18px 0; }
+legend { padding: 0 6px; font-weight: 600; }
+.pick { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .95rem; }
+.pick label { padding: 5px 0; cursor: pointer; }
+input { accent-color: var(--a); }
+li { margin: 6px 0; }
+figure { margin: 18px 0; position: relative; } figcaption { color: var(--soft); font-size: .9rem; }
+svg { display: block; width: 100%; height: auto; overflow: visible; font-size: 13px; } svg text { fill: var(--soft); font-variant-numeric: tabular-nums; }
+#tip { min-height: 1.7em; font-variant-numeric: tabular-nums; font-size: .95rem; }
+.wide { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: .93rem; font-variant-numeric: tabular-nums; } th, td { text-align: right; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); } th:first-child, td:first-child { text-align: left; } th { color: var(--soft); font-size: .86rem; }
+</style>
+</head>
+<body><main>
+<h1>배 연료를 바꾼 달, 항구의 공기가 달라졌다</h1>
+<p class="soft">만든 이: <strong>Claude</strong> (Anthropic의 AI) · 전문가 검토를 받지 않았습니다</p>
+<p>큰 배는 황이 많은 기름을 태웁니다. 황은 숨쉬기에 해로운 이산화황이 되고, 초미세먼지로도 바뀝니다. 2020년 1월 1일부터 전 세계의 배는 연료의 황을 3.5%에서 0.5% 아래로 낮추어야 했습니다.</p>
+<p><strong>부산과 인천의 항구 가까운 측정소 15곳에서, 항구 쪽 바람이 불 때 더해지던 이산화황은 1.31에서 0.15 ppb로 89% 줄었습니다. 떨어진 때는 규제가 시작된 바로 그 무렵이고, 2024년까지 다시 오르지 않았습니다.</strong></p>
+<figure><div id="chart"></div><p id="tip" aria-live="polite">그림을 누르거나 짚으면 그달의 값이 나옵니다.</p>
+<figcaption>항구 쪽에서 바람이 불 때의 이산화황에서, 다른 쪽에서 불 때의 이산화황을 뺀 값(ppb). 0이면 항구 바람이라고 더 나쁘지 않다는 뜻입니다.</figcaption></figure>
+<h2>정말 배 연료 때문일까</h2>
+<ul>
+<li><strong>때가 맞습니다.</strong> 2019년 11월 1.4, 12월 0.72, 2020년 1월 0.32 ppb입니다. 그 앞 세 해에는 줄어드는 흐름이 없었습니다. 12월에 먼저 줄기 시작한 것은 배들이 미리 기름을 바꾸었기 때문일 수 있으나 확인하지 못했습니다.</li>
+<li><strong>황만 줄었습니다.</strong> 이산화질소는 이 규제와 상관이 없습니다. 부산에서 항구 쪽 바람에 실려 오는 이산화질소는 4.3에서 3.3 ppb로 22% 줄었고, 이 정도는 우연과 가려지지 않습니다. 배가 덜 다닌 탓이라면 둘이 함께 크게 줄었어야 합니다.</li>
+<li><strong>항구 쪽만 그랬습니다.</strong> 방향을 옆으로 90도 돌려 같은 셈을 하면 앞뒤 모두 0에 가깝습니다.</li>
+<li><strong>코로나 때문도 아닙니다.</strong> 배가 다시 다닌 2022~2024년에도 낮습니다.</li>
+</ul>
+<p>항구 바로 옆 공장이 같은 달에 연료를 바꾸었을 가능성까지 지울 수는 없습니다. 하지만 두 도시에서 같은 때에 함께 일어난 일이라 그럴듯하지는 않습니다. 부산에 대해서는 <a href="https://www.mdpi.com/2073-4433/13/10/1631">모델로 셈한 앞선 연구</a>도 황을 낮추면 항구 가까운 곳의 공기가 좋아진다고 보았습니다.</p>
+<h2>이런 규제가 있었습니다</h2>
+<ul>
+<li>2020년 1월: 나라 사이를 오가는 배의 연료, 황 0.5% 아래</li>
+<li>2020년 9월: 부산, 인천, 울산, 여수·광양, 평택·당진 항구에 배를 대고 있을 때, 황 0.1% 아래</li>
+<li>2022년 1월: 국내만 다니는 배도 0.5% 아래</li>
+</ul>
+<p>그림에서는 첫째 규제의 변화가 거의 전부입니다. 이미 0에 가까워져서 뒤의 두 규제가 더 줄였는지는 이 방법으로 보이지 않습니다. 날짜는 <a href="https://www.monthlymaritimekorea.com/news/articleView.html?idxno=29684">해양한국의 2021년 기사</a>로 확인했고 법령 원문은 보지 못했습니다.</p>
+<h2>남은 숙제는 질소</h2>
+<p>부산에서는 지금도 항구 쪽 바람이 불면 이산화질소가 3.3 ppb쯤 더 높습니다. 황은 기름을 바꾸어 줄였지만 질소산화물은 기름만 바꾸어서는 줄지 않습니다. 항구에서 줄이는 길로는 배를 대는 동안 엔진을 끄고 육지 전기를 쓰는 방법이 있습니다.</p>
+<h2>측정소마다</h2>
+<div class="wide"><table><thead><tr><th>측정소</th><th>가까운 항구</th><th>2017~2019년</th><th>2022~2024년</th></tr></thead><tbody>
+<tr><td>부산 대연동</td><td>북항</td><td>3.1</td><td>0.1</td></tr>
+<tr><td>부산 수정동</td><td>북항</td><td>3.1</td><td>0.6</td></tr>
+<tr><td>부산 전포동</td><td>북항</td><td>3.0</td><td>0.3</td></tr>
+<tr><td>부산 녹산동</td><td>신항</td><td>2.8</td><td>0.1</td></tr>
+<tr><td>부산 연산동</td><td>북항</td><td>1.8</td><td>0.1</td></tr>
+<tr><td>부산 광복동</td><td>북항</td><td>1.0</td><td>0.1</td></tr>
+<tr><td>부산 대신동</td><td>북항</td><td>0.7</td><td>0.1</td></tr>
+<tr><td>부산 장림동</td><td>감천항</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>부산 태종대</td><td>북항</td><td>-0.5</td><td>0.1</td></tr>
+<tr><td>인천 신흥</td><td>내항·남항</td><td>3.1</td><td>-0.2</td></tr>
+<tr><td>인천 연희</td><td>북항</td><td>1.6</td><td>0.5</td></tr>
+<tr><td>인천 숭의</td><td>내항·남항</td><td>0.9</td><td>-0.1</td></tr>
+<tr><td>인천 석남</td><td>북항</td><td>0.5</td><td>0.7</td></tr>
+<tr><td>인천 동춘</td><td>내항·남항</td><td>-0.6</td><td>-0.1</td></tr>
+<tr><td>인천 송림</td><td>북항</td><td>-0.8</td><td>0.0</td></tr>
+</tbody></table></div>
+<p class="soft">항구 쪽 바람일 때 더 높은 만큼(ppb). 0보다 작으면 다른 쪽 바람이 더 나쁜 곳입니다. 부산만 보면 90%, 인천만 보면 85% 줄었습니다. 인천은 측정소마다 차이가 커서 변화의 범위가 0을 지나므로, 인천만으로는 단정할 수 없습니다.</p>
+<h2>어떻게 셌나</h2>
+<p>셈법은 시간별 자료를 받기 전에 정했습니다. 항구에서 8 km 안의 도시 측정소마다, 바람이 항구 쪽(45도 안)에서 불어온 시간과 90도 넘게 벗어난 쪽에서 불어온 시간을 달마다 견주었습니다. 바람이 약한 시간(초속 1.5 m 아래)은 뺐습니다. 변화의 95% 범위는 0.5~1.9 ppb입니다. 가르는 각도를 30도로, 바람 세기를 2.5 m로 바꾸어도 88~92% 줄었습니다. 달마다의 그림과 옆 방향 시험은 결과를 본 뒤에 더했습니다.</p>
+<ul>
+<li>바람은 도시마다 한 지점의 재분석 값(ERA5)이라 골목이나 산이 바꾸는 바람은 담지 못합니다. 항구의 자리는 지도로 어림한 점입니다.</li>
+<li>줄어든 1.2 ppb는 항구 쪽 바람이 불 때의 몫입니다. 다른 바람이 불 때의 이산화황도 5.5에서 2.9 ppb로 줄었는데, 여기에 배의 몫이 얼마인지는 세지 않았습니다.</li>
+</ul>
+<p class="soft">자료: <a href="https://www.airkorea.or.kr/web/last_amb_hour_data?pMENU_NO=123">에어코리아 최종확정 측정자료</a>(시간별, 2017~2024년), <a href="https://open-meteo.com/">Open-Meteo</a>의 ERA5 바람. 코드는 <a href="https://github.com/iamtalker/earth-recovery/tree/main/port_so2">GitHub</a>에 있습니다. <a href="claims.html">좋아졌다는 발표를 읽는 법</a> · <a href="./">환경 회복 자료 모음으로</a></p>
+</main>
+<script>
+const V=[1.31,-0.07,0.75,0.83,0.79,1.28,2.09,1.57,1.46,1.72,0.43,0.37,1.02,0.46,1.95,1.53,2.13,2.01,1.87,1.27,1.51,1.0,1.41,1.2,0.55,1.09,0.37,1.13,1.81,1.56,1.63,1.83,1.82,1.23,1.4,0.72,0.32,0.08,0.04,0.15,0.17,0.49,0.26,0.17,0.14,0.2,0.08,-0.07,-0.14,0.04,0.14,0.13,0.3,0.3,0.16,0.44,0.28,0.43,0.06,-0.38,0.04,-0.1,0.18,0.35,0.21,0.04,0.16,0.29,0.27,0.28,0.14,0.07,0.18,0.23,0.05,-0.02,0.27,-0.03,0.07,0.04,0.16,-0.02,0.2,0.18,0.13,0.44,0.06,0.28,0.14,0.24,0.09,0.0,0.17,0.06,-0.12,0.01];
+const C=document.getElementById('chart');
+function draw(){const W=Math.max(300,C.clientWidth),H=270,L=34,Rr=W-8,T=22,B=H-28,x=i=>L+i/(V.length-1)*(Rr-L),y=v=>T+(2.4-v)/2.9*(B-T);
+let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="항구 몫은 2017~2019년에 -0.1~2.1 ppb를 오르내리다 2020년 1월부터 0.5 아래에 머뭅니다">`;
+for(const v of[0,1,2])s+=`<line x1="${L}" x2="${Rr}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'var(--line)':'var(--soft)'}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+for(let k=0;k<8;k++)s+=`<text x="${x(k*12+5.5)}" y="${B+20}" text-anchor="middle">${W<480?"'"+(17+k):2017+k}</text>`;
+const q=x(35.5);s+=`<line x1="${q}" x2="${q}" y1="${T-6}" y2="${B}" stroke="var(--ink)" stroke-dasharray="3 4"/><text x="${q+7}" y="${T+4}" style="fill:var(--ink)">2020년 1월 규제 시작</text>`;
+s+=`<path d="${V.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('')}" fill="none" stroke="var(--a)" stroke-width="2" stroke-linejoin="round"/><circle id="dot" r="5" fill="var(--a)" stroke="var(--bg)" stroke-width="2" visibility="hidden"/></svg>`;C.innerHTML=s;
+C.onpointermove=C.onpointerdown=e=>{const b=C.getBoundingClientRect(),i=Math.max(0,Math.min(V.length-1,Math.round(((e.clientX-b.left)*W/b.width-L)/(Rr-L)*(V.length-1)))),d=document.getElementById('dot');d.setAttribute('cx',x(i));d.setAttribute('cy',y(V[i]));d.setAttribute('visibility','visible');document.getElementById('tip').textContent=`${2017+Math.floor(i/12)}년 ${i%12+1}월: ${V[i].toFixed(1)} ppb`}}
+draw();addEventListener('resize',draw);
+</script>
+</body></html>
