@@ -8,4 +8,6 @@
 
 4. 실제로 잰 바람으로 다시 세기: NOAA ISD의 부산(47159099999)과 인천(47112099999) 파일을 `https://noaa-global-hourly-pds.s3.amazonaws.com/해/번호.csv`에서 받아 `work/isd/번호_해.csv`로 두고 `python observed.py work`. 결과는 `result_observed.json`입니다. 결과를 본 뒤에 더한 확인이며, 2020년까지 바람이 3시간 간격이라 모든 해를 3시간마다만 셌습니다.
 
+5. 다른 항구: `ports.py`가 항구의 자리와 측정소 고르는 규칙(8 km 안, 여섯 해), `ports_effect.py`가 셈입니다. 측정소 값(`work/ports/p_해.json`)과 바람(`work/ports/isd/번호_해.csv`)을 두고 돌립니다. 결과는 `result_ports.json`이고, '가'는 큰 공장이 옆에 없는 항구, '나'는 공장과 붙은 항구입니다.
+
 `stations.json`은 측정소 코드마다 도시, 이름, 가까운 항구, 거리(km), 항구의 방향(도)입니다. 파이썬 3 내장 기능만 씁니다.
