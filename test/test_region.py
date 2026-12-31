@@ -34,9 +34,30 @@ class Names(unittest.TestCase):
             self.assertIn(f"'{a}'", PAGE)
 
     def test_page_has_a_card_for_every_kind(self):
-        kinds = {k for v in D.values() for k in v} - {'tp', 'power', 'small'}
+        kinds = {k for v in D.values() for k in v} - {'tp', 'power', 'small'} | {'river'}
         order = set(re.findall(r"'(\w+)'", re.search(r'ORDER = \[(.*?)\]', PAGE)[1]))
         self.assertEqual(kinds | {'sewage'}, order)
+
+
+class Rivers(unittest.TestCase):
+    def setUp(self):
+        self.r = json.loads((ROOT / 'data/rivers.json').read_text(encoding='utf-8'))
+        self.readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+
+    def test_places_and_count(self):
+        self.assertLessEqual(set(self.r['sites']), set(D))
+        self.assertIn(f"{sum(map(len, self.r['sites'].values()))}곳의 연평균", self.readme)
+
+    def test_page_and_script_use_same_cuts(self):
+        page = json.loads(re.search(r'CUTS = (\[\[.*?\]\])', PAGE)[1].replace('[.', '[0.').replace(' .', ' 0.'))
+        script = (ROOT / 'build_river.py').read_text(encoding='utf-8')
+        self.assertEqual(page, [[1, 2, 3, 5, 8, 10], [2, 3, 4, 5, 6, 8], [.02, .04, .1, .2, .3, .5]])
+        self.assertIn("{'BOD': [1, 2, 3, 5, 8, 10], 'TOC': [2, 3, 4, 5, 6, 8], 'TP': [.02, .04, .1, .2, .3, .5]}", script)
+
+    def test_persistence_in_readme(self):
+        a = self.r['again']
+        self.assertIn(', '.join(f"{n} {a[k]['3'][1] * 100:.0f}%" for k, n in (('BOD', 'BOD'), ('TOC', '유기탄소'), ('TP', '총인'))) + '가 못 미쳤', self.readme)
+        self.assertTrue(all(.004 < a[k]['0'][1] < .02 for k in a))
 
 
 @unittest.skipUnless(HAVE, '옆 폴더에 다른 레포가 없음')

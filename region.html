@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>우리 시군에서 먼저 살펴볼 곳</title>
-<meta name="description" content="시군구를 고르면 저수지 녹조, 논밭 소각, 날림먼지, 마을 수도, 하수처리장, 어도 가운데 그 지역의 결과를 한 번에 보여 줍니다">
+<meta name="description" content="시군구를 고르면 저수지 녹조, 하천, 논밭 소각, 날림먼지, 마을 수도, 하수처리장, 어도 가운데 그 지역의 결과를 한 번에 보여 줍니다">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://iamtalker.github.io/earth-recovery/region.html">
 <meta property="og:title" content="우리 시군에서 먼저 살펴볼 곳">
-<meta property="og:description" content="시군구를 고르면 저수지 녹조, 논밭 소각, 날림먼지, 마을 수도, 하수처리장, 어도 가운데 그 지역의 결과를 한 번에 보여 줍니다">
+<meta property="og:description" content="시군구를 고르면 저수지 녹조, 하천, 논밭 소각, 날림먼지, 마을 수도, 하수처리장, 어도 가운데 그 지역의 결과를 한 번에 보여 줍니다">
 <link rel="canonical" href="https://iamtalker.github.io/earth-recovery/region.html">
 <style>
 :root { color-scheme: light; --bg: #fff; --ink: #191919; --soft: #5f5f5f; --line: #dedede; --link: #1557a0; --mark: #8a4b00; }
@@ -50,8 +50,11 @@ footer { padding-top: 16px; padding-bottom: 40px; border-top: 1px solid var(--li
 <script>
 const $ = i => document.getElementById(i), f = n => n.toLocaleString('ko'), esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const SITE = 'https://iamtalker.github.io/', month = new Date().getMonth() + 1, sum = a => a.reduce((x, y) => x + y, 0);
-const card = (title, url, now, body, note) => `<section><h2><a href="${SITE}${url}">${title}</a>${now ? '<small>지금이 살필 때</small>' : ''}</h2>${body}${note ? `<p class="soft">${note}</p>` : ''}</section>`;
+const card = (title, url, now, body, note) => `<section><h2><a href="${url.startsWith('http') ? '' : SITE}${url}">${title}</a>${now ? '<small>지금이 살필 때</small>' : ''}</h2>${body}${note ? `<p class="soft">${note}</p>` : ''}</section>`;
 const list = (all, line, k = 5) => all.length ? `<ul>${all.slice(0, k).map(x => `<li>${line(x)}</li>`).join('')}</ul>${all.length > k ? `<p class="soft">이 밖에 ${f(all.length - k)}곳이 더 있습니다.</p>` : ''}` : '';
+// 환경정책기본법 시행령 별표 1, 하천 생활환경 기준
+const CUTS = [[1, 2, 3, 5, 8, 10], [2, 3, 4, 5, 6, 8], [.02, .04, .1, .2, .3, .5]], ITEM = ['BOD', '유기탄소', '총인'], GRADE = ['매우 좋음', '좋음', '약간 좋음', '보통', '약간 나쁨', '나쁨', '매우 나쁨'];
+const grade = (i, v) => CUTS[i].filter(c => v > c).length;
 const hash = q => '#' + encodeURIComponent(q);
 
 const CARDS = {
@@ -65,6 +68,11 @@ const CARDS = {
     return card('녹조가 짙었을 가능성이 큰 저수지', 'reservoir-algae-map/' + hash(v.q), [7, 8, 9].includes(month),
       `<p>2026년 여름 위성으로 본 저수지 ${f(n)}곳 가운데 ${c('A') + c('B') ? `여러 날 '높음'은 ${f(c('A'))}곳, 하루 '높음'은 ${f(c('B'))}곳입니다` : "'높음'으로 나온 곳은 없습니다"}.</p>` + (v.top.length ? '<p>여러 날 높음이던 곳, 넓은 순서</p>' : '') +
       list(v.top, x => `<a href="https://map.kakao.com/link/map/${encodeURIComponent(x[0].replace(/,/g, ' '))},${x[3]},${x[4]}">${esc(x[0])}</a> <span class="soft">${esc(x[1])}, ${x[2]} ha</span>`), "실측과 견주면 '높음'은 절반쯤만 맞았습니다. 물을 떠 볼 곳을 고를 때 쓰세요."); },
+  river: v => { const worst = x => Math.max(...x.slice(1).map((y, i) => grade(i, y[2]))), bad = v.filter(x => worst(x) > 3);
+    return card('하천의 물', 'https://water.nier.go.kr/', false, `<p>나라에서 달마다 재는 하천 지점 ${v.length}곳 가운데 2025년 평균이 '보통' 등급에 못 미치는 곳은 ${bad.length ? bad.length + '곳입니다' : '없습니다'}.</p>` +
+      list(bad, x => { const w = x.slice(1).map((y, i) => [ITEM[i], y[2], grade(i, y[2]), y.every((z, j) => z !== null && grade(i, z) > 3)]).filter(y => y[2] > 3);
+        return `${esc(x[0])}: ${w.map(y => `${y[0]} ${y[1]} mg/L(${GRADE[y[2]]}${y[3] ? ', 3년 내내' : ''})`).join(', ')}`; }, 6),
+      `BOD, 유기탄소, 총인을 등급 기준과 견주었습니다. 물의 상태는 해마다 크게 바뀌지 않아서, 3년 내내 못 미친 곳은 그 뒤에도 대부분 못 미쳤습니다. 자료: <a href="https://www.data.go.kr/data/15111319/fileData.do">물환경 수질측정망</a>`); },
   valley: (v, whole) => { const ys = Object.keys(v.y).slice(-3);
     return card('계곡물 마을 수도의 소독약', 'valley-water-chlorine/' + hash(v.q), false,
       `<p>${whole}남은 염소가 기준(0.1 mg/L)에 못 미친 시설은 ${ys.map(y => `${y}년 ${v.y[y][0]}곳 중 ${v.y[y][1]}곳`).join(', ')}입니다.</p>`, '한 해에 하루 잰 값입니다. 재지 않은 것을 0으로 적은 곳이 섞였을 수 있습니다.'); },
@@ -84,11 +92,12 @@ const CARDS = {
   fish: n => card('물고기 길(어도)', 'fishway-check/', false, `<p>어도 ${f(n)}곳이 등록되어 있습니다. 가까운 곳의 위치와 관리기관을 찾아볼 수 있습니다.</p>`, '지금 막혔는지는 직접 보아야 알 수 있습니다.'),
   burn: v => card('산불 뒤 회복이 더딘 숲', 'wildfire-recovery-map/', false, `<p>2025년 3월 산불로 탄 숲 가운데 2026년 여름에도 회복이 더딘 곳이 ${f(v[0])}군데, 모두 ${f(Math.round(v[1]))} ha입니다.</p>`, '왜 더딘지는 위성으로 알 수 없습니다.')
 };
-const ORDER = ['burn', 'road', 'fire', 'lake', 'valley', 'well', 'spring', 'sewage', 'fish'];
+const ORDER = ['burn', 'road', 'fire', 'lake', 'river', 'valley', 'well', 'spring', 'sewage', 'fish'];
 const OLD = { '인천 중구': '제물포구와 영종구', '인천 동구': '제물포구', '인천 서구': '서해구와 검단구' };
 const NEW = { '인천 제물포구': '중구와 동구', '인천 영종구': '중구', '인천 서해구': '서구', '인천 검단구': '서구' };
 
-fetch('data/regions.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(D => {
+Promise.all(['regions', 'rivers'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }))).then(([D, W]) => {
+  for (const k in W.sites) D[k].river = W.sites[k];
   const names = Object.keys(D).filter(k => k.includes(' ') || k === '세종'), sidos = [...new Set(names.map(k => k.split(' ')[0]))].sort((a, b) => a.localeCompare(b, 'ko'));
   $('sido').innerHTML = '<option value="">고르세요</option>' + sidos.map(s => `<option>${s}</option>`).join('');
   const fill = () => { const s = $('sido').value, g = names.filter(k => k.startsWith(s + ' ')).map(k => k.split(' ')[1]);
