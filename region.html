@@ -71,8 +71,9 @@ const CARDS = {
   rec: v => card('농업용 저수지의 물', 'reservoir-algae-map/record.html' + hash(v.q), false,
     `<p>농어촌공사가 해마다 재는 저수지 ${v.n}곳 가운데 2023~2025년 평균이 농업용수 기준을 넘은 곳은 ${v.bad.length ? v.bad.length + '곳입니다' : '없습니다'}.</p>` +
     list(v.bad, x => `${esc(x[0])}: 총유기탄소 ${x[1].toFixed(1)} mg/L <span class="soft">(11년 중 ${x[2]}해 넘음)</span>`), '기준은 총유기탄소 6 mg/L입니다. 한 해 값은 날씨에 따라 출렁여서 3년을 평균했습니다.'),
-  river: v => { const worst = x => Math.max(...x.slice(1).map((y, i) => grade(i, y[2]))), bad = v.filter(x => worst(x) > 3);
+  river: (v, whole, name) => { const worst = x => Math.max(...x.slice(1).map((y, i) => grade(i, y[2]))), bad = v.filter(x => worst(x) > 3);
     return card('하천의 물', 'https://water.nier.go.kr/', false, `<p>나라에서 달마다 재는 하천 지점 ${v.length}곳 가운데 2025년 평균이 '보통' 등급에 못 미치는 곳은 ${bad.length ? bad.length + '곳입니다' : '없습니다'}.</p>` +
+      `<p><a href="https://iamtalker.github.io/river-29-years/${hash(name)}">1997년부터 얼마나 달라졌는지 보기</a></p>` +
       list(bad, x => { const w = x.slice(1).map((y, i) => [ITEM[i], y[2], grade(i, y[2]), y.every((z, j) => z !== null && grade(i, z) > 3)]).filter(y => y[2] > 3);
         return `${esc(x[0])}: ${w.map(y => `${y[0]} ${y[1]} mg/L(${GRADE[y[2]]}${y[3] ? ', 3년 내내' : ''})`).join(', ')}`; }, 6),
       `BOD, 유기탄소, 총인을 등급 기준과 견주었습니다. 물의 상태는 해마다 크게 바뀌지 않아서, 3년 내내 못 미친 곳은 그 뒤에도 대부분 못 미쳤습니다. 자료: <a href="https://www.data.go.kr/data/15111319/fileData.do">물환경 수질측정망</a>`); },
