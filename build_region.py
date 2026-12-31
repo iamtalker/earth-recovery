@@ -57,6 +57,14 @@ def build(root):
         out[a]['lake'] = {'c': Counter(r['s'] for r in rs), 'top': [[r['name'], r['adm'].split(' ')[-1], r['ha'], r['lat'], r['lon']] for r in top],
                           'q': ' '.join(rs[0]['adm'].split(' ')[:-1])}
 
+    toc = defaultdict(list)
+    for r in load('lake', 'record.json')['rows']:
+        toc[r[2]].append(r)
+    for q, rs in toc.items():  # 최근 3년 평균 총유기탄소가 기준(6 mg/L)을 넘는 저수지: [이름, 3년 평균, 11년 중 넘은 해]
+        bad = sorted(([r[1].split('[')[0], round(sum(r[-3:]) / 3, 1), sum(v > 6 for v in r[3:])] for r in rs if sum(r[-3:]) / 3 > 6), key=lambda x: -x[1])
+        assert 'rec' not in out[split(q)], q
+        out[split(q)]['rec'] = {'n': len(rs), 'bad': bad, 'q': q}
+
     for x in load('fire', 'calendar.json')['areas']:
         a = place(x['sido'], x['name'])
         assert 'fire' not in out[a], a

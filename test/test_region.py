@@ -66,6 +66,11 @@ class Totals(unittest.TestCase):
     def add(self, f):
         return sum(f(v) for v in D.values())
 
+    def test_reservoir_record(self):
+        rows = source('lake', 'record.json')['rows']
+        self.assertEqual(self.add(lambda v: v.get('rec', {}).get('n', 0)), len(rows))
+        self.assertEqual(self.add(lambda v: len(v.get('rec', {}).get('bad', []))), sum(sum(r[-3:]) / 3 > 6 for r in rows))
+
     def test_built_file_is_current(self):
         self.assertEqual(json.loads(json.dumps(b.build(HOME))), D)
 
