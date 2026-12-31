@@ -22,6 +22,10 @@ class T(unittest.TestCase):
         for k in ('가 SO2', '가 SO2, 여수 빼고'): x = g[k]; self.assertIn(f"{x['before']:.2f}에서 {x['after']:.2f} ppb로 {-x['percent']}%", P); self.assertLess(x['range'][1], 0)
         for k in ('가 NO2', '가 SO2 +90', '가 SO2 -90'): self.assertTrue(g[k]['range'][0] < 0 < g[k]['range'][1])
         self.assertTrue(all(v['range'][1] < 0 for k, v in g.items() if '빼고' in k)); self.assertLess(g['나 NO2']['range'][1], 0)
+    def test_english(self):
+        e = (H / 'port-en.html').read_text('utf-8'); a, n = S['SO2 모두'], S['NO2 부산']; g = json.loads((H / 'port_so2/result_ports.json').read_text('utf-8'))['groups']; o = json.loads((H / 'port_so2/result_observed.json').read_text('utf-8'))['SO2']['모두']
+        self.assertIn(f'{a[1]:.2f} to {a[3]:.2f} ppb, or {a[7][1:]}', e); self.assertIn(f'{n[1]:.1f} to {n[3]:.1f} ppb', e); self.assertEqual(json.loads(re.search(r'const V=(\[.*?\]);', e)[1]), R['so2'])
+        for x in (o, g['가 SO2'], g['가 SO2, 여수 빼고']): self.assertIn(f"{x['before']:.2f} to {x['after']:.2f} ppb ({-x['percent']}% lower; 95% range of the drop {-x['range'][1]:.2f} to {-x['range'][0]:.2f})", e)
     def test_table(self):
         self.assertEqual(len(re.findall(r'<tr><td>(?:부산|인천) ', P)), R['stations'])
 
