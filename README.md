@@ -27,6 +27,7 @@
 | 가시박은 언제 없애야 하나 | [가시박 제거 시기](https://iamtalker.github.io/burcucumber-timing/) | [burcucumber-timing](https://github.com/iamtalker/burcucumber-timing) |
 | 먼지 많은 길은 다음에도 많을까 | [도로 날림먼지 지난 성적](https://iamtalker.github.io/road-dust-record/) | [road-dust-record](https://github.com/iamtalker/road-dust-record) |
 | 다친 야생동물은 어떤 사고에서 살아 돌아가나 | [어떤 사고에서 살아 돌아갈까](https://iamtalker.github.io/wildlife-rescue-causes/) | [wildlife-rescue-causes](https://github.com/iamtalker/wildlife-rescue-causes) |
+| 되살린 하천은 다른 하천보다 더 맑아졌나 | [되살린 하천은 정말 더 맑아졌을까](https://iamtalker.github.io/stream-restoration-effect/) | [stream-restoration-effect](https://github.com/iamtalker/stream-restoration-effect) |
 | 물고기 길은 왜 막히나 | [물고기 길 살펴보기](https://iamtalker.github.io/fishway-check/) | [fishway-check](https://github.com/iamtalker/fishway-check) |
 | 2030년 직매립 금지를 앞두고 우리 시군은 쓰레기를 얼마나 묻나 | [2030년, 우리 시군 쓰레기는 어디로 갈까](https://iamtalker.github.io/landfill-ban-2030/) | [landfill-ban-2030](https://github.com/iamtalker/landfill-ban-2030) |
 | 매립지에서 메탄이 얼마나 자주 새나 | [국내 매립지 메탄](https://iamtalker.github.io/landfill-methane-korea/) | [landfill-methane-korea](https://github.com/iamtalker/landfill-methane-korea) |
