@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>우리 시군에서 먼저 살펴볼 곳</title>
-<meta name="description" content="시군구를 고르면 저수지 녹조, 하천, 논밭 소각, 날림먼지, 마을 수도, 하수처리장, 어도 가운데 그 지역의 결과를 한 번에 보여 줍니다">
+<meta name="description" content="시군구를 고르면 저수지 녹조, 하천, 논밭 소각, 날림먼지, 마을 수도, 하수처리장, 쓰레기 매립, 어도 가운데 그 지역의 결과를 한 번에 보여 줍니다">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://iamtalker.github.io/earth-recovery/region.html">
 <meta property="og:title" content="우리 시군에서 먼저 살펴볼 곳">
-<meta property="og:description" content="시군구를 고르면 저수지 녹조, 하천, 논밭 소각, 날림먼지, 마을 수도, 하수처리장, 어도 가운데 그 지역의 결과를 한 번에 보여 줍니다">
+<meta property="og:description" content="시군구를 고르면 저수지 녹조, 하천, 논밭 소각, 날림먼지, 마을 수도, 하수처리장, 쓰레기 매립, 어도 가운데 그 지역의 결과를 한 번에 보여 줍니다">
 <link rel="canonical" href="https://iamtalker.github.io/earth-recovery/region.html">
 <style>
 :root { color-scheme: light; --bg: #fff; --ink: #191919; --soft: #5f5f5f; --line: #dedede; --link: #1557a0; --mark: #8a4b00; }
@@ -91,10 +91,12 @@ const CARDS = {
     if (r.power) { const hi = r.power.filter(x => x[2] >= 1.25 && x[3] <= 1.5).sort((a, b) => b[2] - a[2]);
       out.push(`<p>2025년에 물 1톤당 전기를 <a href="${SITE}sewage-phosphorus-2029/power.html">비슷한 처리장</a>보다 25% 넘게 더 쓴 곳은 ${r.power.length}곳 가운데 ${hi.length ? `${hi.length}곳입니다.` : '없습니다.'}</p>` + list(hi, x => `${esc(x[0])}: ${x[1].toFixed(2)} kWh, 비슷한 곳의 ${x[2].toFixed(1)}배`)); }
     return card('하수처리장', 'sewage-phosphorus-2029/', false, out.join(''), '연평균이라 하루하루 기준을 지켰는지는 알 수 없습니다. 전기를 더 쓰는 데에는 냄새 처리나 땅속 시설 같은 까닭이 있을 수 있습니다.'); },
+  waste: v => { const h = v[1] / v[0], many = h >= .01;
+    return card('그대로 묻는 쓰레기', 'landfill-ban-2030/' + hash(v[2]), false, `<p>2025년에 종량제봉투처럼 섞어 버린 생활쓰레기 ${f(v[0])}톤 가운데 ${many ? `${f(v[1])}톤(${Math.round(h * 100)}%)을 그대로 묻었습니다. 2030년부터는 그대로 묻을 수 없습니다` : '그대로 묻은 것은 1%가 되지 않습니다'}.</p>`, '시군구가 적어 낸 값입니다. 새 소각시설 계획은 들어 있지 않습니다.'); },
   fish: v => card('물고기 길(어도)', 'fishway-check/' + hash(v[1]), false, `<p>어도 ${f(v[0])}곳이 등록되어 있습니다. 가까운 곳의 위치와 관리기관을 찾아볼 수 있습니다.</p>`, '지금 막혔는지는 직접 보아야 알 수 있습니다.'),
   burn: v => card('산불 뒤 회복이 더딘 숲', 'wildfire-recovery-map/', false, `<p>2025년 3월 산불로 탄 숲 가운데 2026년 여름에도 회복이 더딘 곳이 ${f(v[0])}군데, 모두 ${f(Math.round(v[1]))} ha입니다.</p>`, '왜 더딘지는 위성으로 알 수 없습니다.')
 };
-const ORDER = ['burn', 'road', 'fire', 'lake', 'river', 'valley', 'well', 'spring', 'sewage', 'fish'];
+const ORDER = ['burn', 'road', 'fire', 'lake', 'river', 'valley', 'well', 'spring', 'sewage', 'waste', 'fish'];
 const OLD = { '인천 중구': '제물포구와 영종구', '인천 동구': '제물포구', '인천 서구': '서해구와 검단구' };
 const NEW = { '인천 제물포구': '중구와 동구', '인천 영종구': '중구', '인천 서해구': '서구', '인천 검단구': '서구' };
 

@@ -8,7 +8,7 @@
 
 ## 우리 시군만 보기
 
-**https://iamtalker.github.io/earth-recovery/region.html** 에서 시군구를 고르면 날림먼지, 논밭 불씨, 저수지 녹조, 하천, 마을 수도, 약수터, 하수처리장, 어도, 산불 뒤의 숲 가운데 그 지역의 결과만 나옵니다. 주소 끝에 `#경북 의성군`처럼 붙이면 바로 열립니다.
+**https://iamtalker.github.io/earth-recovery/region.html** 에서 시군구를 고르면 날림먼지, 논밭 불씨, 저수지 녹조, 하천, 마을 수도, 약수터, 하수처리장, 쓰레기 매립, 어도, 산불 뒤의 숲 가운데 그 지역의 결과만 나옵니다. 주소 끝에 `#경북 의성군`처럼 붙이면 바로 열립니다.
 
 - 하천을 빼면 새로 계산한 값은 없습니다. 각 레포의 `data/`를 `build_region.py`가 지역 이름만 맞춰 `data/regions.json`에 모읍니다. 다시 만들려면 레포들을 한 폴더에 나란히 받고 `python build_region.py 그_폴더`를 실행하세요. 옆에 레포가 있으면 `python test/test_region.py`가 원래 자료의 합과 맞는지 봅니다.
 - 하천은 공공데이터포털의 [물환경 수질측정망 정보](https://www.data.go.kr/data/15111319/fileData.do)(2016~2025년)에서 964곳의 연평균 BOD, 유기탄소, 총인을 환경정책기본법 시행령 별표 1의 등급과 견주었습니다(`build_river.py`). 해마다 아홉 달 넘게 잰 곳만 넣었습니다.
@@ -28,6 +28,7 @@
 | 먼지 많은 길은 다음에도 많을까 | [도로 날림먼지 지난 성적](https://iamtalker.github.io/road-dust-record/) | [road-dust-record](https://github.com/iamtalker/road-dust-record) |
 | 다친 야생동물은 어떤 사고에서 살아 돌아가나 | [어떤 사고에서 살아 돌아갈까](https://iamtalker.github.io/wildlife-rescue-causes/) | [wildlife-rescue-causes](https://github.com/iamtalker/wildlife-rescue-causes) |
 | 물고기 길은 왜 막히나 | [물고기 길 살펴보기](https://iamtalker.github.io/fishway-check/) | [fishway-check](https://github.com/iamtalker/fishway-check) |
+| 2030년 직매립 금지를 앞두고 우리 시군은 쓰레기를 얼마나 묻나 | [2030년, 우리 시군 쓰레기는 어디로 갈까](https://iamtalker.github.io/landfill-ban-2030/) | [landfill-ban-2030](https://github.com/iamtalker/landfill-ban-2030) |
 | 매립지에서 메탄이 얼마나 자주 새나 | [국내 매립지 메탄](https://iamtalker.github.io/landfill-methane-korea/) | [landfill-methane-korea](https://github.com/iamtalker/landfill-methane-korea) |
 | 하수처리장의 인은 2029년 새 기준에 맞나 | [2029년, 우리 하수처리장의 인은 기준에 맞을까](https://iamtalker.github.io/sewage-phosphorus-2029/) | [sewage-phosphorus-2029](https://github.com/iamtalker/sewage-phosphorus-2029) |
 | 스마트 하수처리장은 전기를 줄였나, 우리 처리장은 비슷한 곳보다 많이 쓰나 | [시범사업 17곳](https://iamtalker.github.io/sewage-phosphorus-2029/smart.html), [처리장 견주기](https://iamtalker.github.io/sewage-phosphorus-2029/power.html) | [sewage-phosphorus-2029](https://github.com/iamtalker/sewage-phosphorus-2029) |

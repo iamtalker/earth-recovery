@@ -74,6 +74,8 @@ class Totals(unittest.TestCase):
         self.assertEqual(self.add(lambda v: sum(v['lake']['c'].values()) if 'lake' in v else 0), len(lake['rows']))
         self.assertEqual(self.add(lambda v: len(v['lake']['top']) if 'lake' in v else 0), lake['count']['A'])
         self.assertEqual(self.add(lambda v: sum(v['fire']['m']) if 'fire' in v else 0), sum(sum(a['months']) for a in source('fire', 'calendar.json')['areas']))
+        waste = source('waste', 'result.json')['places']
+        self.assertEqual([self.add(lambda v: 'waste' in v), self.add(lambda v: v['waste'][1] if 'waste' in v else 0)], [len(waste), sum(p[4][-1] for p in waste)])
         self.assertEqual(self.add(lambda v: v.get('fish', [0])[0]), len(source('fish', 'fishways.json')))
         well = source('well', 'result.json')  # 시설이 5곳보다 적은 지역은 원래 자료에서 빠져 있어 지역별 합과 견준다
         part = well['region'].values()
