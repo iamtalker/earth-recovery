@@ -71,6 +71,10 @@ def build(root):
         f = well['fluoride']['region'].get(k)
         out[split(k)]['well'] = {'as': [v['n'], v['ever'], v['twice']], 'f': f, 'q': k}
 
+    for k, v in load('well', 'nitrate.json')['region'].items():
+        assert 'no3' not in out[split(k)], k
+        out[split(k)]['no3'] = [v[0], v[2], v[3], k]
+
     for k, v in load('valley', 'result.json')['region'].items():
         out[split(k)]['valley'] = {'y': v, 'q': k}
 

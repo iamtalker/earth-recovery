@@ -81,6 +81,8 @@ class Totals(unittest.TestCase):
         part = well['region'].values()
         self.assertEqual([self.add(lambda v: v['well']['as'][i] if 'well' in v else 0) for i in range(3)], [sum(v[k] for v in part) for k in ('n', 'ever', 'twice')])
         self.assertEqual(self.add(lambda v: v['well']['f'][1] if 'well' in v and v['well']['f'] else 0), sum(x[1] for k, x in well['fluoride']['region'].items() if k in well['region']))
+        no3 = source('well', 'nitrate.json')['region'].values()
+        self.assertEqual([self.add(lambda v: v['no3'][i] if 'no3' in v else 0) for i in range(3)], [sum(v[j] for v in no3) for j in (0, 2, 3)])
         valley = source('valley', 'result.json')
         for y in valley['year']:
             c = [sum(v[y][i] for v in valley['region'].values() if y in v) for i in range(4)]
