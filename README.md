@@ -29,6 +29,7 @@
 | 다친 야생동물은 어떤 사고에서 살아 돌아가나 | [어떤 사고에서 살아 돌아갈까](https://iamtalker.github.io/wildlife-rescue-causes/) | [wildlife-rescue-causes](https://github.com/iamtalker/wildlife-rescue-causes) |
 | 우리 하천은 1997년부터 얼마나 맑아졌나 | [하천 스물아홉 해 기록](https://iamtalker.github.io/river-29-years/) | [river-29-years](https://github.com/iamtalker/river-29-years) |
 | 되살린 하천은 다른 하천보다 더 맑아졌나 | [되살린 하천은 정말 더 맑아졌을까](https://iamtalker.github.io/stream-restoration-effect/) | [stream-restoration-effect](https://github.com/iamtalker/stream-restoration-effect) |
+| 보가 들어선 강은 다른 강보다 맑아졌나 | [보가 들어선 강은 다른 강보다 맑아졌을까](https://iamtalker.github.io/weir-water-compare/) | [weir-water-compare](https://github.com/iamtalker/weir-water-compare) |
 | 물고기 길은 왜 막히나 | [물고기 길 살펴보기](https://iamtalker.github.io/fishway-check/) | [fishway-check](https://github.com/iamtalker/fishway-check) |
 | 2030년 직매립 금지를 앞두고 우리 시군은 쓰레기를 얼마나 묻나 | [2030년, 우리 시군 쓰레기는 어디로 갈까](https://iamtalker.github.io/landfill-ban-2030/) | [landfill-ban-2030](https://github.com/iamtalker/landfill-ban-2030) |
 | 매립지에서 메탄이 얼마나 자주 새나 | [국내 매립지 메탄](https://iamtalker.github.io/landfill-methane-korea/) | [landfill-methane-korea](https://github.com/iamtalker/landfill-methane-korea) |
