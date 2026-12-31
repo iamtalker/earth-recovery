@@ -61,8 +61,9 @@ def build(root):
         assert 'fire' not in out[a], a
         out[a]['fire'] = {'m': x['months'], 'r': sum(x['recent']), 'q': f"{x['sido']} {x['name']}"}
 
-    for a, n in Counter(place(r[5], r[6]) for r in load('fish', 'fishways.json')).items():
-        out[a]['fish'] = n
+    for a, n in Counter((r[5], r[6]) for r in load('fish', 'fishways.json')).items():
+        assert 'fish' not in out[place(*a)], a
+        out[place(*a)]['fish'] = [n, ' '.join(a)]
 
     well = load('well', 'result.json')
     for k, v in well['region'].items():
@@ -74,6 +75,8 @@ def build(root):
 
     for p in load('sewage', 'result.json')['plants']:
         out[place(p[0], p[1])].setdefault('tp', []).append([p[2], p[6][-1]])
+    for p in load('sewage', 'zone4.json')['plants']:  # 2029년 새 기준에서 빠진 Ⅳ지역
+        out[place(p[0], p[1])].setdefault('tp4', []).append([p[2], p[4], p[5]])
     for p in load('sewage', 'power.json')['plants']:
         out[place(p[0], p[1])].setdefault('power', []).append([p[2], p[8][-1], p[9], p[10]])
     small = load('sewage', 'small.json')

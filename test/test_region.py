@@ -34,7 +34,7 @@ class Names(unittest.TestCase):
             self.assertIn(f"'{a}'", PAGE)
 
     def test_page_has_a_card_for_every_kind(self):
-        kinds = {k for v in D.values() for k in v} - {'tp', 'power', 'small'} | {'river'}
+        kinds = {k for v in D.values() for k in v} - {'tp', 'tp4', 'power', 'small'} | {'river'}
         order = set(re.findall(r"'(\w+)'", re.search(r'ORDER = \[(.*?)\]', PAGE)[1]))
         self.assertEqual(kinds | {'sewage'}, order)
 
@@ -74,7 +74,7 @@ class Totals(unittest.TestCase):
         self.assertEqual(self.add(lambda v: sum(v['lake']['c'].values()) if 'lake' in v else 0), len(lake['rows']))
         self.assertEqual(self.add(lambda v: len(v['lake']['top']) if 'lake' in v else 0), lake['count']['A'])
         self.assertEqual(self.add(lambda v: sum(v['fire']['m']) if 'fire' in v else 0), sum(sum(a['months']) for a in source('fire', 'calendar.json')['areas']))
-        self.assertEqual(self.add(lambda v: v.get('fish', 0)), len(source('fish', 'fishways.json')))
+        self.assertEqual(self.add(lambda v: v.get('fish', [0])[0]), len(source('fish', 'fishways.json')))
         well = source('well', 'result.json')  # 시설이 5곳보다 적은 지역은 원래 자료에서 빠져 있어 지역별 합과 견준다
         part = well['region'].values()
         self.assertEqual([self.add(lambda v: v['well']['as'][i] if 'well' in v else 0) for i in range(3)], [sum(v[k] for v in part) for k in ('n', 'ever', 'twice')])
@@ -84,6 +84,9 @@ class Totals(unittest.TestCase):
             c = [sum(v[y][i] for v in valley['region'].values() if y in v) for i in range(4)]
             self.assertEqual([self.add(lambda v: v['valley']['y'].get(y, [0] * 4)[i] if 'valley' in v else 0) for i in range(4)], c)
         self.assertEqual(self.add(lambda v: len(v.get('tp', []))), 117)
+        zone4 = source('sewage', 'zone4.json')
+        self.assertEqual(self.add(lambda v: len(v.get('tp4', []))), len(zone4['plants']))
+        self.assertAlmostEqual(self.add(lambda v: sum(x[2] for x in v.get('tp4', []))), sum(p[5] for p in zone4['plants']), delta=.01)
         self.assertEqual(self.add(lambda v: len(v.get('power', []))), len(source('sewage', 'power.json')['plants']))
         self.assertEqual(self.add(lambda v: len(v.get('small', []))), 22)
         roads = source('road', 'result.json')['roads']
