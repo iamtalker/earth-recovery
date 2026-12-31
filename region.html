@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 시군에서 먼저 살펴볼 곳</title>
+<meta name="description" content="시군구를 고르면 저수지 녹조, 논밭 소각, 날림먼지, 마을 수도, 하수처리장, 어도 가운데 그 지역의 결과를 한 번에 보여 줍니다">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iamtalker.github.io/earth-recovery/region.html">
+<meta property="og:title" content="우리 시군에서 먼저 살펴볼 곳">
+<meta property="og:description" content="시군구를 고르면 저수지 녹조, 논밭 소각, 날림먼지, 마을 수도, 하수처리장, 어도 가운데 그 지역의 결과를 한 번에 보여 줍니다">
+<link rel="canonical" href="https://iamtalker.github.io/earth-recovery/region.html">
+<style>
+:root { color-scheme: light; --bg: #fff; --ink: #191919; --soft: #5f5f5f; --line: #dedede; --link: #1557a0; --mark: #8a4b00; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg: #191919; --ink: #efefef; --soft: #a6a6a6; --line: #3c3c3c; --link: #84b9f3; --mark: #f0b46a; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.65 system-ui, "Malgun Gothic", sans-serif; color: var(--ink); background: var(--bg); word-break: keep-all; overflow-wrap: anywhere; }
+main, header, footer { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 28px; }
+h1 { font-size: 1.75rem; margin: 0; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin: 0 0 4px; }
+h2 small { font-weight: 600; font-size: .85rem; color: var(--mark); margin-left: 8px; }
+p { margin: 6px 0; }
+ul { margin: 6px 0; padding-left: 20px; }
+a { color: var(--link); }
+section { padding: 20px 0; border-top: 1px solid var(--line); }
+.pick { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+label { display: flex; flex-direction: column; font-size: .9rem; color: var(--soft); }
+select, button { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--soft); border-radius: 8px; padding: 8px 10px; }
+select { min-width: 9.5rem; }
+select:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+button { cursor: pointer; align-self: flex-end; }
+.soft { color: var(--soft); font-size: .93rem; }
+footer { padding-top: 16px; padding-bottom: 40px; border-top: 1px solid var(--line); color: var(--soft); font-size: .92rem; }
+@media print { .pick, .go { display: none; } section { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header>
+<h1>우리 시군에서 먼저 살펴볼 곳</h1>
+<p style="margin:0 0 10px;font-size:15px">만든 이: <strong>Claude</strong> (Anthropic의 AI)</p>
+<p>시군구를 고르면 <a href="./">환경 회복 자료</a> 가운데 그 지역의 결과만 모아 보여 줍니다.</p>
+<div class="pick"><label>시도 <select id="sido"></select></label><label>시군구 <select id="gu"></select></label><button type="button" id="print">인쇄</button></div>
+</header>
+<main id="out" aria-live="polite"></main>
+<footer>
+<p>지난 기록에서 뽑은 것이라 지금 상태를 알려 주지 않습니다. 지역마다 조사한 정도가 달라 시군구의 순위로 쓰면 안 됩니다. 기록이 없다고 문제가 없는 것은 아닙니다.</p>
+<p>모두 AI(Claude)가 만들었고 전문가 검토와 현장 확인을 거치지 않았습니다. 자료 출처와 한계는 각 제목의 페이지에 있습니다. 실제와 다르면 알려 주세요: <a href="https://github.com/iamtalker/earth-recovery/issues">의견 남기기</a></p>
+</footer>
+<script>
+const $ = i => document.getElementById(i), f = n => n.toLocaleString('ko'), esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const SITE = 'https://iamtalker.github.io/', month = new Date().getMonth() + 1, sum = a => a.reduce((x, y) => x + y, 0);
+const card = (title, url, now, body, note) => `<section><h2><a href="${SITE}${url}">${title}</a>${now ? '<small>지금이 살필 때</small>' : ''}</h2>${body}${note ? `<p class="soft">${note}</p>` : ''}</section>`;
+const list = (all, line, k = 5) => all.length ? `<ul>${all.slice(0, k).map(x => `<li>${line(x)}</li>`).join('')}</ul>${all.length > k ? `<p class="soft">이 밖에 ${f(all.length - k)}곳이 더 있습니다.</p>` : ''}` : '';
+const hash = q => '#' + encodeURIComponent(q);
+
+const CARDS = {
+  road: v => card('날림먼지가 되풀이된 길', 'road-dust-record/' + hash(v.q[0]), [12, 1, 2, 3].includes(month),
+    v.top.length ? `<p>2023년부터 세 번 이상 잰 길 ${f(v.n)}곳 가운데 두 번 이상 '매우나쁨'이던 길은 ${f(v.top.length)}곳입니다.</p>` + list(v.top, x => `${esc(x[0])}: ${x[1]}번 재어 ${x[2]}번 매우나쁨 <span class="soft">(마지막 측정 ${x[3].slice(0, 7).replace('-', '년 ').replace(/ 0?/, ' ')}월)</span>`)
+      : `<p>2023년부터 세 번 이상 잰 길 ${f(v.n)}곳 가운데 두 번 이상 '매우나쁨'이던 길은 없습니다.</p>`, '1~3월에 가장 많습니다. 재는 길을 골라서 잰 자료이고, 2025년 뒤로 다시 재지 않은 길은 뒤에 두었습니다.'),
+  fire: v => { const n = sum(v.m), top = Math.max(...v.m), best = v.m.map((x, i) => x === top ? i + 1 : 0).filter(Boolean);
+    return card('논밭에서 잡힌 불씨', 'farm-fire-calendar/' + hash(v.q), n >= 10 && best.includes(month),
+      n ? `<p>2018~2025년에 위성에 잡힌 논밭 불씨는 ${f(n)}건이고, 그중 최근 네 해는 ${f(v.r)}건입니다. ${n < 10 ? '수가 적어 어느 달이 많다고 말하기 어렵습니다.' : `${best.join('월과 ')}월에 가장 많았습니다.`}</p>` : '<p>2018~2025년에 위성에 잡힌 논밭 불씨가 없습니다.</p>', '위성에 잡히지 않은 소각이 훨씬 많습니다.'); },
+  lake: v => { const c = k => v.c[k] || 0, n = sum(Object.values(v.c));
+    return card('녹조가 짙었을 가능성이 큰 저수지', 'reservoir-algae-map/' + hash(v.q), [7, 8, 9].includes(month),
+      `<p>2026년 여름 위성으로 본 저수지 ${f(n)}곳 가운데 ${c('A') + c('B') ? `여러 날 '높음'은 ${f(c('A'))}곳, 하루 '높음'은 ${f(c('B'))}곳입니다` : "'높음'으로 나온 곳은 없습니다"}.</p>` + (v.top.length ? '<p>여러 날 높음이던 곳, 넓은 순서</p>' : '') +
+      list(v.top, x => `<a href="https://map.kakao.com/link/map/${encodeURIComponent(x[0].replace(/,/g, ' '))},${x[3]},${x[4]}">${esc(x[0])}</a> <span class="soft">${esc(x[1])}, ${x[2]} ha</span>`), "실측과 견주면 '높음'은 절반쯤만 맞았습니다. 물을 떠 볼 곳을 고를 때 쓰세요."); },
+  valley: (v, whole) => { const ys = Object.keys(v.y).slice(-3);
+    return card('계곡물 마을 수도의 소독약', 'valley-water-chlorine/' + hash(v.q), false,
+      `<p>${whole}남은 염소가 기준(0.1 mg/L)에 못 미친 시설은 ${ys.map(y => `${y}년 ${v.y[y][0]}곳 중 ${v.y[y][1]}곳`).join(', ')}입니다.</p>`, '한 해에 하루 잰 값입니다. 재지 않은 것을 0으로 적은 곳이 섞였을 수 있습니다.'); },
+  well: (v, whole) => { const [n, e, t] = v.as;
+    return card('마을 지하수의 비소와 불소', 'village-well-arsenic/' + hash(v.q), false,
+      `<p>${whole}2015~2025년 기록이 있는 시설 ${f(n)}곳 가운데 처리하기 전 물의 비소가 한 번이라도 기준을 넘은 곳은 ${e ? `${f(e)}곳, 두 해 이상 넘은 곳은 ${f(t)}곳입니다` : '없습니다'}.${v.f ? ` 불소는 ${f(v.f[0])}곳 가운데 ${v.f[1] ? `${f(v.f[1])}곳이 한 번이라도 넘었습니다` : '넘은 곳이 없습니다'}.` : ''}</p>`, '처리하기 전 물의 결과입니다. 마시는 물이 넘은 곳은 훨씬 적습니다.'); },
+  spring: (v, whole, k) => { const bad = v.filter(x => x[2]).sort((a, b) => b[2] / b[1] - a[2] / a[1]);
+    return card('약수터의 지난 성적', 'spring-water-record/' + hash(k), [7, 8, 9].includes(month),
+      `<p>기록이 있는 약수터 ${v.length}곳 가운데 부적합이 있던 곳은 ${bad.length ? bad.length + '곳입니다' : '없습니다'}.</p>` + list(bad, x => `${esc(x[0])}: ${x[1]}번 중 ${x[2]}번 부적합 <span class="soft">(마지막 기록 ${x[3].slice(0, 4)}년)</span>`), '여름에 부적합이던 곳은 다음 여름에도 자주 걸렸습니다. 지금 마셔도 되는지는 현장의 검사표를 보세요.'); },
+  sewage: r => { const out = [];
+    if (r.tp) { const p = [...r.tp].sort((a, b) => b[1] - a[1]), over = p.filter(x => x[1] > .2);
+      out.push(`<p>2029년 12월에 총인 기준이 0.2로 낮아지는 곳이 ${p.length}곳 있습니다. 2025년 평균이 0.2를 넘은 곳은 ${over.length ? over.map(x => `${esc(x[0])}(${x[1].toFixed(3)})`).join(', ') + '입니다' : '없습니다'}.</p>`); }
+    if (r.small) out.push(`<p>하루 500톤 미만 처리장 가운데 2025년 평균이 지금 기준을 넘은 곳이 <a href="${SITE}sewage-phosphorus-2029/small.html">${r.small.length}곳</a> 있습니다: ${r.small.map(x => esc(x[0])).join(', ')}.</p>`);
+    if (r.power) { const hi = r.power.filter(x => x[2] >= 1.25 && x[3] <= 1.5).sort((a, b) => b[2] - a[2]);
+      out.push(`<p>2025년에 물 1톤당 전기를 <a href="${SITE}sewage-phosphorus-2029/power.html">비슷한 처리장</a>보다 25% 넘게 더 쓴 곳은 ${r.power.length}곳 가운데 ${hi.length ? `${hi.length}곳입니다.` : '없습니다.'}</p>` + list(hi, x => `${esc(x[0])}: ${x[1].toFixed(2)} kWh, 비슷한 곳의 ${x[2].toFixed(1)}배`)); }
+    return card('하수처리장', 'sewage-phosphorus-2029/', false, out.join(''), '연평균이라 하루하루 기준을 지켰는지는 알 수 없습니다. 전기를 더 쓰는 데에는 냄새 처리나 땅속 시설 같은 까닭이 있을 수 있습니다.'); },
+  fish: n => card('물고기 길(어도)', 'fishway-check/', false, `<p>어도 ${f(n)}곳이 등록되어 있습니다. 가까운 곳의 위치와 관리기관을 찾아볼 수 있습니다.</p>`, '지금 막혔는지는 직접 보아야 알 수 있습니다.'),
+  burn: v => card('산불 뒤 회복이 더딘 숲', 'wildfire-recovery-map/', false, `<p>2025년 3월 산불로 탄 숲 가운데 2026년 여름에도 회복이 더딘 곳이 ${f(v[0])}군데, 모두 ${f(Math.round(v[1]))} ha입니다.</p>`, '왜 더딘지는 위성으로 알 수 없습니다.')
+};
+const ORDER = ['burn', 'road', 'fire', 'lake', 'valley', 'well', 'spring', 'sewage', 'fish'];
+const OLD = { '인천 중구': '제물포구와 영종구', '인천 동구': '제물포구', '인천 서구': '서해구와 검단구' };
+const NEW = { '인천 제물포구': '중구와 동구', '인천 영종구': '중구', '인천 서해구': '서구', '인천 검단구': '서구' };
+
+fetch('data/regions.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(D => {
+  const names = Object.keys(D).filter(k => k.includes(' ') || k === '세종'), sidos = [...new Set(names.map(k => k.split(' ')[0]))].sort((a, b) => a.localeCompare(b, 'ko'));
+  $('sido').innerHTML = '<option value="">고르세요</option>' + sidos.map(s => `<option>${s}</option>`).join('');
+  const fill = () => { const s = $('sido').value, g = names.filter(k => k.startsWith(s + ' ')).map(k => k.split(' ')[1]);
+    $('gu').innerHTML = s === '세종' ? '<option value="">세종시 전체</option>' : '<option value="">고르세요</option>' + (s ? g.map(x => `<option>${x}</option>`).join('') : ''); };
+  const draw = () => {
+    const s = $('sido').value, k = s === '세종' ? s : `${s} ${$('gu').value}`, r = D[k];
+    document.title = (r ? k + ': ' : '') + '우리 시군에서 먼저 살펴볼 곳';
+    $('print').hidden = !r;
+    if (!r) { $('out').innerHTML = '<p class="soft">시도와 시군구를 고르세요.</p>'; return; }
+    const up = k === s ? {} : D[s] || {}, whole = {}, v = { ...r };
+    for (const c of ['well', 'valley']) if (!v[c] && up[c]) { v[c] = up[c]; whole[c] = `이 자료는 ${s} 전체를 합친 것만 있습니다. `; }
+    if (r.tp || r.power || r.small) v.sewage = r;
+    const html = ORDER.filter(c => v[c]).map(c => [c, CARDS[c](v[c], whole[c] || '', k)]), hot = html.filter(x => x[1].includes('지금이 살필 때'));
+    const note = OLD[k] ? `${k.split(' ')[1]}는 2026년 7월에 ${OLD[k]}로 바뀌었습니다. 여기에는 옛 이름으로 적힌 기록만 있습니다.` : NEW[k] ? `2026년 7월에 새로 나뉘거나 이름이 바뀐 구입니다. 그 전 기록은 ${NEW[k]}에서 찾아보세요.` : '';
+    $('out').innerHTML = `<h2 style="font-size:1.35rem;margin-bottom:10px">${esc(k)}</h2>${note ? `<p>${note}</p>` : ''}` + [...hot, ...html.filter(x => !hot.includes(x))].map(x => x[1]).join('');
+  };
+  const read = () => { const q = decodeURIComponent(location.hash.slice(1)), [s, g] = q.split(' '); $('sido').value = D[q] && sidos.includes(s) ? s : ''; fill(); if ($('sido').value) $('gu').value = g || ''; draw(); };
+  const save = () => { const s = $('sido').value, g = $('gu').value; history.replaceState(null, '', g || s === '세종' ? '#' + encodeURIComponent(g ? `${s} ${g}` : s) : location.pathname); };
+  $('sido').onchange = () => { fill(); save(); draw(); };
+  $('gu').onchange = () => { save(); draw(); };
+  $('print').onclick = () => print();
+  onhashchange = read; read();
+}).catch(() => { $('out').innerHTML = '<p>자료를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>'; });
+</script>
+</body>
+</html>

@@ -6,6 +6,16 @@
 
 **https://iamtalker.github.io/earth-recovery/**
 
+## 우리 시군만 보기
+
+**https://iamtalker.github.io/earth-recovery/region.html** 에서 시군구를 고르면 날림먼지, 논밭 불씨, 저수지 녹조, 마을 수도, 약수터, 하수처리장, 어도, 산불 뒤의 숲 가운데 그 지역의 결과만 나옵니다. 주소 끝에 `#경북 의성군`처럼 붙이면 바로 열립니다.
+
+- 새로 계산한 값은 없습니다. 각 레포의 `data/`를 `build_region.py`가 지역 이름만 맞춰 `data/regions.json`에 모읍니다. 다시 만들려면 레포들을 한 폴더에 나란히 받고 `python build_region.py 그_폴더`를 실행하세요. 옆에 레포가 있으면 `python test/test_region.py`가 원래 자료의 합과 맞는지 봅니다.
+- 일반구는 시로 묶었습니다. 2026년 7월에 바뀐 인천의 구는 옛 이름과 새 이름의 기록이 따로 있습니다. 전남광주통합특별시는 찾기 쉽게 시군은 전남, 구는 광주로 적었습니다.
+- 지난 기록에서 뽑은 것이라 지금 상태를 알려 주지 않습니다. 지역마다 조사한 정도가 달라 순위로 쓰면 안 됩니다.
+
+## 주제별로 보기
+
 | 알고 싶은 것 | 바로 가기 | 코드와 자료 |
 |---|---|---|
 | 우리 동네 저수지에 녹조가 짙었을까 | [저수지 녹조 지도](https://iamtalker.github.io/reservoir-algae-map/) | [reservoir-algae-map](https://github.com/iamtalker/reservoir-algae-map) |
