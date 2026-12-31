@@ -6,4 +6,6 @@
 2. Open-Meteo 과거 자료(ERA5, 시간별 10 m 바람, m/s, 한국 시각)를 부산(35.10, 129.03)과 인천(37.45, 126.63)에서 해마다 받아 `work/w_busan_2017.json`, `work/w_incheon_2017.json`처럼 둡니다.
 3. `python hourly.py 2017 2018 ...`, `python wind.py`(앞뒤 비교), `python monthly.py`(반년·달마다, 옆 방향), `python result.py`(페이지의 값. 끝의 저장 경로를 고쳐 쓰세요)
 
+4. 실제로 잰 바람으로 다시 세기: NOAA ISD의 부산(47159099999)과 인천(47112099999) 파일을 `https://noaa-global-hourly-pds.s3.amazonaws.com/해/번호.csv`에서 받아 `work/isd/번호_해.csv`로 두고 `python observed.py work`. 결과는 `result_observed.json`입니다. 결과를 본 뒤에 더한 확인이며, 2020년까지 바람이 3시간 간격이라 모든 해를 3시간마다만 셌습니다.
+
 `stations.json`은 측정소 코드마다 도시, 이름, 가까운 항구, 거리(km), 항구의 방향(도)입니다. 파이썬 3 내장 기능만 씁니다.

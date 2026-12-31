@@ -13,6 +13,10 @@ class T(unittest.TestCase):
         v = json.loads(re.search(r'const V=(\[.*?\]);', P)[1]); self.assertEqual(v, R['so2']); self.assertEqual(len(v), 96)
         self.assertIn(f"{min(v[:36]):.1f}~{max(v[:36]):.1f} ppb를 오르내리다", P); self.assertTrue(all(sum(v[k:k + 12]) / 12 > .8 for k in (0, 12, 24))); self.assertLess(max(v[36:]), .5); self.assertGreater(sum(v[24:36]), .9 * sum(v[:12]))  # 앞 세 해에 줄어드는 흐름이 없다
         self.assertTrue(all(abs(x) < .3 for t in R['turn'].values() for x in t))
+    def test_observed(self):
+        o = json.loads((H / 'port_so2/result_observed.json').read_text('utf-8')); a, i = o['SO2']['모두'], o['SO2']['인천']
+        self.assertIn(f"{a['before']:.2f}에서 {a['after']:.2f} ppb로 {-a['percent']}%", P); self.assertIn(f"인천도 {i['before']:.2f}에서 {i['after']:.2f} ppb로 줄고 범위({-i['range'][1]:.2f}~{-i['range'][0]:.2f} 감소)", P)
+        self.assertLess(a['range'][1], 0); self.assertLess(i['range'][1], 0); self.assertTrue(all(x['range'][0] < 0 < x['range'][1] for x in o['가짜 방향'].values()))
     def test_table(self):
         self.assertEqual(len(re.findall(r'<tr><td>(?:부산|인천) ', P)), R['stations'])
 
