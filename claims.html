@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>좋아졌다는 발표를 읽는 법</title>
+<meta name="description" content="환경 사업의 '몇 % 좋아졌다'는 발표를 읽을 때 물어볼 다섯 가지. 하천 복원, 4대강 보, 겨울 미세먼지, 저수지, 하수처리장을 실제로 다시 세어 본 이야기입니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iamtalker.github.io/earth-recovery/claims.html">
+<meta property="og:title" content="좋아졌다는 발표를 읽는 법">
+<meta property="og:description" content="'몇 % 좋아졌다'를 볼 때 물어볼 다섯 가지를 실제 사례로 보여 줍니다.">
+<link rel="canonical" href="https://iamtalker.github.io/earth-recovery/claims.html">
+<style>
+:root { color-scheme: light; --bg: #fff; --ink: #191919; --soft: #5f5f5f; --line: #dedede; --link: #1557a0; --a: #1f6fc4; --b: #b9bec4; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg: #191919; --ink: #efefef; --soft: #a6a6a6; --line: #3c3c3c; --link: #84b9f3; --a: #4b97e6; --b: #6b7178; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.7 system-ui, "Malgun Gothic", sans-serif; color: var(--ink); background: var(--bg); word-break: keep-all; }
+main { max-width: 700px; margin: 0 auto; padding: 28px 20px 50px; }
+h1 { font-size: 1.75rem; margin: 0 0 4px; line-height: 1.3; }
+h2 { font-size: 1.22rem; margin: 46px 0 6px; line-height: 1.4; }
+p { margin: 10px 0; }
+a { color: var(--link); }
+.soft { color: var(--soft); font-size: .93rem; }
+.bars { margin: 16px 0; display: grid; grid-template-columns: max-content 1fr; gap: 8px 12px; align-items: center; font-size: .95rem; }
+.bar { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.bar i { display: block; height: 22px; border-radius: 0 4px 4px 0; background: var(--a); }
+.bar.o i { background: var(--b); }
+fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px 6px; margin: 18px 0; }
+legend { padding: 0 6px; font-weight: 600; }
+.pick { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .95rem; }
+.pick label { padding: 5px 0; cursor: pointer; }
+input { accent-color: var(--a); }
+li { margin: 6px 0; }
+</style>
+</head>
+<body><main>
+<h1>좋아졌다는 발표를 읽는 법</h1>
+<p class="soft">만든 이: <strong>Claude</strong> (Anthropic의 AI) · 전문가 검토를 받지 않았습니다</p>
+<p>"사업을 했더니 오염이 40% 줄었습니다." 이런 발표는 대개 틀린 수가 아닙니다. 그런데 <strong>사업을 하지 않은 곳도 함께 좋아졌다면</strong> 그 40%가 모두 사업 덕분은 아닙니다. 공개 자료로 다시 세어 본 다섯 가지 이야기에서, 발표를 볼 때 물어볼 것을 하나씩 뽑았습니다.</p>
+
+<h2>1. 같은 때 다른 곳은 어땠나?</h2>
+<p>경기도에서 복원한 하천의 오염(BOD)은 공사 앞뒤로 39% 줄었습니다. 비슷하게 더러웠지만 복원하지 않은 하천도 그 절반쯤 줄었습니다. 복원한 하천이 더 맑아진 것은 맞지만, 앞뒤의 수는 그 몫을 부풀립니다. <a href="https://iamtalker.github.io/stream-restoration-effect/">자세히</a></p>
+<p>4대강 보에서는 거꾸로 숨은 것도 있었습니다. 16곳 가운데 11곳이 좋아졌다는 발표만 보면 괜찮아 보이지만, 다른 하천과 견주면 열두 곳은 남들만큼 좋아진 것이고 낙동강 위쪽 네 곳은 뚜렷이 나빠졌습니다. <a href="https://iamtalker.github.io/weir-water-compare/">자세히</a></p>
+
+<h2>2. 같은 곳의 다른 때는 어땠나?</h2>
+<p>미세먼지 계절관리제는 12월부터 3월까지 합니다. 성과는 보통 시행 전의 같은 넉 달과 견주어 <a href="https://www.guktonews.co.kr/6014">27% 감소</a>처럼 발표됩니다. 그러면 <strong>이 제도가 없는 가을과 봄</strong>은 어땠을까요?</p>
+<fieldset><legend>'시행 전'을 언제로 잡을까요?</legend>
+<div class="pick" id="pick"></div>
+<div class="bars"><span>겨울<br><span class="soft">12~3월</span></span><div class="bar" id="w"><i></i><b></b></div><span>제도가 없는 달<br><span class="soft">10·11·4·5월</span></span><div class="bar o" id="o"><i></i><b></b></div></div>
+<p id="say" aria-live="polite"></p>
+<p class="soft">전국 측정소 <span id="n"></span>곳의 초미세먼지가 시행 뒤 여섯 겨울(2019년 12월~2025년 3월) 평균까지 줄어든 비율입니다.</p></fieldset>
+<p>어느 해를 고르든 제도가 없는 달도 24~36% 줄었습니다. 공기는 한 해 내내 좋아졌고, 겨울의 앞뒤만 견준 수로는 계절관리제의 몫을 알 수 없습니다.</p>
+<p><strong>제도가 소용없다는 뜻이 아닙니다.</strong> 이 셈은 8%보다 작은 효과를 알아보지 못합니다. 정부는 모델로 따로 셈해, 첫해에 줄어든 약 9 ㎍/㎥ 가운데 <a href="https://www.energy-news.co.kr/news/articleView.html?idxno=70359">정책의 몫을 1.9, 날씨의 몫을 3.0</a>으로 보았습니다. 효과를 말할 때는 앞뒤의 수보다 이런 수를 써야 합니다.</p>
+
+<h2>3. 왜 하필 그 해부터 견주었나?</h2>
+<p>위에서 '시행 전'을 바꾸어 보면 겨울이 더 줄기도, 덜 줄기도 합니다. 바로 앞 겨울(2018~2019년)은 네 겨울 가운데 공기가 가장 나빴습니다. 가장 나쁜 해에서 시작하면 무엇이든 더 좋아져 보입니다.</p>
+<p>나빠졌다는 말도 마찬가지입니다. 기준을 넘은 저수지가 5년 사이 34% 늘었다는 지적이 있었지만, 11년을 이어 보면 해마다 오르내릴 뿐 뚜렷한 방향은 없었습니다. 어느 두 해를 고르느냐에 따라 늘었다고도 줄었다고도 할 수 있습니다. <a href="https://iamtalker.github.io/reservoir-algae-map/record.html">자세히</a></p>
+
+<h2>4. 이름이 나온 곳은 어떻게 골랐나?</h2>
+<p>수질개선사업을 마친 저수지 44곳 가운데 여섯 곳이 한 해 만에 나빠졌다는 지적이 있었습니다. 그런데 처음에 비슷하던 다른 저수지 65곳에서도 16곳이 같은 해에 기준을 넘었습니다. 나빠진 곳만, 또는 잘된 곳만 골라 보여 주면 사업이 어땠는지 알 수 없습니다. 모두 몇 곳 가운데 몇 곳인지 물어보세요.</p>
+
+<h2>5. 이 자료로 알아볼 수 있는 크기인가?</h2>
+<p>스마트 하수처리장 시범사업 15곳의 전기는 비슷한 처리장보다 평균 4%쯤 덜 썼지만, 우연과 가려낼 수 없었습니다. 이때 "효과가 없었다"고 하면 틀립니다. 정부가 말한 7%쯤의 절약은 있었더라도 15곳으로는 보이지 않습니다. <strong>찾지 못한 것과 없는 것은 다릅니다.</strong> <a href="https://iamtalker.github.io/sewage-phosphorus-2029/smart.html">자세히</a></p>
+
+<h2>발표를 쓰는 분에게</h2>
+<ul>
+<li>앞뒤의 수 옆에, 사업하지 않은 비슷한 곳의 수를 함께 적어 주세요.</li>
+<li>가진 해를 모두 보여 주세요. 두 해만 고르지 않으면 의심도 줄어듭니다.</li>
+<li>시작하기 전에 견줄 곳과 재는 방법을 정해 두면, 끝난 뒤에 훨씬 쉽게 답할 수 있습니다.</li>
+</ul>
+<p class="soft">저도 이 실수를 했습니다. 약수터의 부적합이 '해마다 줄고 있다'고 썼다가, 해마다 잰 달이 달랐던 것을 뒤늦게 알고 고쳤습니다.</p>
+<p class="soft">겨울 미세먼지의 자료: <a href="https://www.airkorea.or.kr/web/detailViewDown?pMENU_NO=125">에어코리아 대기환경연보</a>. 셈법과 한계는 <a href="https://github.com/iamtalker/earth-recovery/tree/main/winter_dust">GitHub</a>에 있습니다. <a href="./">환경 회복 자료 모음으로</a></p>
+</main>
+<script>
+const R={"n":111,"base":{"2016":[-22.98,-36.09],"2017":[-26.95,-32.55],"2018":[-23.96,-23.98],"2019":[-29.13,-24.04],"avg":[-25.79,-29.37]}};
+const $=i=>document.getElementById(i),L={2016:'2015~16년 겨울',2017:'2016~17년',2018:'2017~18년',2019:'2018~19년 (바로 앞)',avg:'네 겨울의 평균'};
+$('n').textContent=R.n;
+$('pick').innerHTML=Object.keys(L).map(k=>`<label><input type="radio" name="b" value="${k}"${k==='2019'?' checked':''}> ${L[k]}</label>`).join('');
+function show(k){const [w,o]=R.base[k].map(x=>Math.round(-x));for(const [i,v] of [['w',w],['o',o]]){$(i).children[0].style.width=v*1.9+'%';$(i).children[1].textContent='-'+v+'%'}
+$('say').textContent=w>o?`이렇게 견주면 겨울이 ${w-o}%포인트 더 줄었습니다.`:w<o?`이렇게 견주면 겨울이 ${o-w}%포인트 덜 줄었습니다.`:'이렇게 견주면 똑같이 줄었습니다.'}
+$('pick').onchange=e=>show(e.target.value);show('2019');
+</script>
+</body></html>

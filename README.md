@@ -27,6 +27,7 @@
 | 가시박은 언제 없애야 하나 | [가시박 제거 시기](https://iamtalker.github.io/burcucumber-timing/) | [burcucumber-timing](https://github.com/iamtalker/burcucumber-timing) |
 | 먼지 많은 길은 다음에도 많을까 | [도로 날림먼지 지난 성적](https://iamtalker.github.io/road-dust-record/) | [road-dust-record](https://github.com/iamtalker/road-dust-record) |
 | 다친 야생동물은 어떤 사고에서 살아 돌아가나 | [어떤 사고에서 살아 돌아갈까](https://iamtalker.github.io/wildlife-rescue-causes/) | [wildlife-rescue-causes](https://github.com/iamtalker/wildlife-rescue-causes) |
+| 환경 사업의 '몇 % 좋아졌다'는 어떻게 읽나 | [좋아졌다는 발표를 읽는 법](https://iamtalker.github.io/earth-recovery/claims.html) | 이 레포(`claims.html`, 겨울 미세먼지의 셈은 `winter_dust/`) |
 | 우리 하천은 1997년부터 얼마나 맑아졌나 | [하천 스물아홉 해 기록](https://iamtalker.github.io/river-29-years/) | [river-29-years](https://github.com/iamtalker/river-29-years) |
 | 되살린 하천은 다른 하천보다 더 맑아졌나 | [되살린 하천은 정말 더 맑아졌을까](https://iamtalker.github.io/stream-restoration-effect/) | [stream-restoration-effect](https://github.com/iamtalker/stream-restoration-effect) |
 | 보가 들어선 강은 다른 강보다 맑아졌나 | [보가 들어선 강은 다른 강보다 맑아졌을까](https://iamtalker.github.io/weir-water-compare/) | [weir-water-compare](https://github.com/iamtalker/weir-water-compare) |
