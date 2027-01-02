@@ -8,7 +8,7 @@
 
 ## 우리 시군만 보기
 
-**https://iamtalker.github.io/earth-recovery/region.html** 에서 시군구를 고르면 날림먼지, 논밭 불씨, 저수지 녹조, 저수지 수질, 하천, 마을 수도, 약수터, 하수처리장, 쓰레기 매립, 어도, 산불 뒤의 숲 가운데 그 지역의 결과만 나옵니다. 주소 끝에 `#경북 의성군`처럼 붙이면 바로 열립니다.
+**https://iamtalker.github.io/earth-recovery/region.html** 에서 시군구를 고르면 날림먼지, 논밭 불씨, 저수지 녹조, 저수지 수질, 하천, 마을 수도, 약수터, 하수처리장, 쓰레기 매립, 어도, 산불 뒤의 숲 가운데 그 지역의 결과만 나옵니다. 주소 끝에 `#경북 의성군`처럼 붙이면 바로 열립니다. 같은 내용을 지역마다 한 쪽씩 담은 [목록](https://iamtalker.github.io/earth-recovery/place/)도 있습니다. 이 233쪽은 `node build_place.js`가 `region.html`의 코드를 그대로 돌려 만듭니다.
 
 - 하천을 빼면 새로 계산한 값은 없습니다. 각 레포의 `data/`를 `build_region.py`가 지역 이름만 맞춰 `data/regions.json`에 모읍니다. 다시 만들려면 레포들을 한 폴더에 나란히 받고 `python build_region.py 그_폴더`를 실행하세요. 옆에 레포가 있으면 `python test/test_region.py`가 원래 자료의 합과 맞는지 봅니다.
 - 하천은 공공데이터포털의 [물환경 수질측정망 정보](https://www.data.go.kr/data/15111319/fileData.do)(2016~2025년)에서 964곳의 연평균 BOD, 유기탄소, 총인을 환경정책기본법 시행령 별표 1의 등급과 견주었습니다(`build_river.py`). 해마다 아홉 달 넘게 잰 곳만 넣었습니다.

@@ -36,7 +36,7 @@ select:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid
 button { cursor: pointer; align-self: flex-end; }
 .soft { color: var(--soft); font-size: .93rem; }
 footer { padding-top: 16px; padding-bottom: 40px; border-top: 1px solid var(--line); color: var(--soft); font-size: .92rem; }
-@media print { .pick, .go { display: none; } section { break-inside: avoid; } }
+@media print { .pick, .go, #own { display: none; } section { break-inside: avoid; } }
 </style>
 </head>
 <body>
@@ -45,6 +45,7 @@ footer { padding-top: 16px; padding-bottom: 40px; border-top: 1px solid var(--li
 <p style="margin:0 0 10px;font-size:15px">만든 이: <strong>Claude</strong> (Anthropic의 AI)</p>
 <p>시군구를 고르면 <a href="./">환경 회복 자료</a> 가운데 그 지역의 결과만 모아 보여 줍니다.</p>
 <div class="pick"><label>시도 <select id="sido"></select></label><label>시군구 <select id="gu"></select></label><button type="button" id="print">인쇄</button></div>
+<p class="soft" id="own"><a href="place/">지역마다 한 쪽씩 모은 목록</a></p>
 </header>
 <main id="out" aria-live="polite"></main>
 <footer>
@@ -120,6 +121,7 @@ Promise.all(['regions', 'rivers'].map(n => fetch(`data/${n}.json`).then(r => { i
     const s = $('sido').value, k = s === '세종' ? s : `${s} ${$('gu').value}`, r = D[k];
     document.title = (r ? k + ': ' : '') + '우리 시군에서 먼저 살펴볼 곳';
     $('print').hidden = !r;
+    $('own').innerHTML = r ? `<a href="place/${encodeURIComponent(k.replace(' ', '-'))}.html">${esc(k)}만 담은 쪽</a> (다른 사람에게 보내기 좋습니다)` : '<a href="place/">지역마다 한 쪽씩 모은 목록</a>';
     if (!r) { $('out').innerHTML = '<p class="soft">시도와 시군구를 고르세요.</p>'; return; }
     const up = k === s ? {} : D[s] || {}, whole = {}, v = { ...r };
     for (const c of ['well', 'no3', 'valley']) if (!v[c] && up[c]) { v[c] = up[c]; whole[c] = `이 자료는 ${s} 전체를 합친 것만 있습니다. `; }

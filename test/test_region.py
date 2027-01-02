@@ -1,5 +1,6 @@
 import json
 import re
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -37,6 +38,26 @@ class Names(unittest.TestCase):
         kinds = {k for v in D.values() for k in v} - {'tp', 'tp4', 'power', 'small'} | {'river'}
         order = set(re.findall(r"'(\w+)'", re.search(r'ORDER = \[(.*?)\]', PAGE)[1]))
         self.assertEqual(kinds | {'sewage'}, order)
+
+
+class Places(unittest.TestCase):
+    """place/ 의 쪽은 region.html의 코드로 만든다"""
+    def test_up_to_date(self):
+        r = subprocess.run(['node', str(ROOT / 'build_place.js'), '--check'], capture_output=True, text=True, encoding='utf-8')
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_numbers_come_from_data(self):
+        """쓰레기와 어도의 수를 자료에서 바로 읽어 쪽에 있는지 본다"""
+        names = [k for k in D if ' ' in k or k == '세종']
+        self.assertEqual({p.stem for p in (ROOT / 'place').glob('*.html')} - {'index'}, {k.replace(' ', '-') for k in names})
+        for k in names:
+            t = (ROOT / 'place' / (k.replace(' ', '-') + '.html')).read_text(encoding='utf-8')
+            self.assertIn(f'<h1>{k}의 환경 기록</h1>', t)
+            self.assertNotRegex(re.search('<title>(.*?)</title>', t)[1], '되풀이|더딘|짙었을|잡힌')  # 없는 지역도 있는 것처럼 보이지 않게
+            self.assertNotRegex(t, r'undefined|NaN|\[object|지금이 살필 때')
+            if 'waste' in D[k]:
+                self.assertIn(f"생활쓰레기 {D[k]['waste'][0]:,}톤", t)
+            self.assertEqual(f"어도 {D[k]['fish'][0]:,}곳이 등록" in t if 'fish' in D[k] else '등록되어' not in t, True, k)
 
 
 class Rivers(unittest.TestCase):
